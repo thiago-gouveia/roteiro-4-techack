@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- Shield background -->
+  <path d="M24 4 L42 11 L42 24 C42 34 34 42 24 46 C14 42 6 34 6 24 L6 11 Z"
+        fill="#1e1b4b" stroke="#a78bfa" stroke-width="2"/>
+  <!-- Lock body -->
+  <rect x="16" y="24" width="16" height="12" rx="2"
+        fill="#a78bfa"/>
+  <!-- Lock shackle -->
+  <path d="M18 24 L18 20 C18 16.7 21 14 24 14 C27 14 30 16.7 30 20 L30 24"
+        fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Keyhole -->
+  <circle cx="24" cy="29" r="2" fill="#1e1b4b"/>
+  <rect x="23" y="29" width="2" height="4" rx="1" fill="#1e1b4b"/>
+</svg>

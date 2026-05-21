@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Guardian</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <img src="../icons/icon.svg" alt="shield" class="logo">
+      <div>
+        <div class="app-name">Privacy Guardian</div>
+        <div class="page-host" id="pageHost">—</div>
+      </div>
+    </div>
+    <div class="score-badge" id="scoreBadge">
+      <div class="score-value" id="scoreValue">—</div>
+      <div class="score-label" id="scoreLabel">Analisando...</div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="requests">
+      Requisições
+      <span class="badge" id="badgeRequests">0</span>
+    </button>
+    <button class="tab" data-tab="cookies">
+      Cookies
+      <span class="badge" id="badgeCookies">0</span>
+    </button>
+    <button class="tab" data-tab="storage">
+      Storage
+      <span class="badge" id="badgeStorage">0</span>
+    </button>
+    <button class="tab" data-tab="fingerprint">
+      Fingerprint
+      <span class="badge" id="badgeFingerprint">0</span>
+    </button>
+    <button class="tab" data-tab="hijacking">
+      Hijacking
+      <span class="badge" id="badgeHijacking">0</span>
+    </button>
+  </nav>
+
+  <!-- ── REQUESTS ─────────────────────────────────────────────────── -->
+  <section class="panel active" id="panel-requests">
+    <p class="panel-summary" id="reqSummary"></p>
+    <ul class="item-list" id="reqList"></ul>
+    <p class="empty-state" id="reqEmpty">Nenhuma conexão de terceiros detectada.</p>
+  </section>
+
+  <!-- ── COOKIES ──────────────────────────────────────────────────── -->
+  <section class="panel" id="panel-cookies">
+    <div class="stats-row" id="cookieStats"></div>
+    <ul class="item-list" id="cookieList"></ul>
+    <p class="empty-state" id="cookieEmpty">Nenhum cookie detectado.</p>
+  </section>
+
+  <!-- ── STORAGE ──────────────────────────────────────────────────── -->
+  <section class="panel" id="panel-storage">
+    <div class="storage-group">
+      <h3 class="group-title">localStorage <span id="lsCount">0</span></h3>
+      <ul class="item-list" id="lsList"></ul>
+    </div>
+    <div class="storage-group">
+      <h3 class="group-title">sessionStorage <span id="ssCount">0</span></h3>
+      <ul class="item-list" id="ssList"></ul>
+    </div>
+    <div class="storage-group">
+      <h3 class="group-title">IndexedDB <span id="idbCount">0</span></h3>
+      <ul class="item-list" id="idbList"></ul>
+    </div>
+    <p class="empty-state" id="storageEmpty" style="display:none">Nenhum dado de armazenamento encontrado.</p>
+  </section>
+
+  <!-- ── FINGERPRINTING ───────────────────────────────────────────── -->
+  <section class="panel" id="panel-fingerprint">
+    <p class="panel-summary" id="fpSummary"></p>
+    <div class="fp-category" id="fpCanvas">
+      <h3 class="group-title">
+        <span class="fp-icon">🖼</span> Canvas API
+        <span class="badge" id="fpCanvasBadge">0</span>
+      </h3>
+      <ul class="item-list" id="fpCanvasList"></ul>
+    </div>
+    <div class="fp-category" id="fpWebgl">
+      <h3 class="group-title">
+        <span class="fp-icon">📐</span> WebGL
+        <span class="badge" id="fpWebglBadge">0</span>
+      </h3>
+      <ul class="item-list" id="fpWebglList"></ul>
+    </div>
+    <div class="fp-category" id="fpAudio">
+      <h3 class="group-title">
+        <span class="fp-icon">🔊</span> AudioContext
+        <span class="badge" id="fpAudioBadge">0</span>
+      </h3>
+      <ul class="item-list" id="fpAudioList"></ul>
+    </div>
+    <p class="empty-state" id="fpEmpty">Nenhuma tentativa de fingerprinting detectada.</p>
+  </section>
+
+  <!-- ── HIJACKING ────────────────────────────────────────────────── -->
+  <section class="panel" id="panel-hijacking">
+    <div class="hijack-group">
+      <h3 class="group-title">Scripts Externos Suspeitos <span id="hijScriptCount">0</span></h3>
+      <ul class="item-list" id="hijScriptList"></ul>
+    </div>
+    <div class="hijack-group">
+      <h3 class="group-title">Redirecionamentos Não Autorizados <span id="hijRedirCount">0</span></h3>
+      <ul class="item-list" id="hijRedirList"></ul>
+    </div>
+    <p class="empty-state" id="hijEmpty">Nenhuma ameaça de hijacking detectada.</p>
+  </section>
+
+  <!-- ── SCORE METHODOLOGY ─────────────────────────────────────────── -->
+  <footer>
+    <button class="methodology-toggle" id="methodologyBtn">
+      ℹ Metodologia do Privacy Score
+    </button>
+    <div class="methodology" id="methodologyPanel" style="display:none">
+      <strong>Privacy Score (0–100)</strong> — parte de 100 pontos com deduções:
+      <table class="method-table">
+        <tr><td>Domínio terceiro único</td><td>−1 (máx −15)</td></tr>
+        <tr><td>Domínio tracker conhecido</td><td>−3 (máx −15)</td></tr>
+        <tr><td>Cookie de terceiro</td><td>−2 (máx −10)</td></tr>
+        <tr><td>Supercookie (_ga, IDE…)</td><td>−5 (máx −10)</td></tr>
+        <tr><td>Canvas fingerprinting</td><td>−10</td></tr>
+        <tr><td>WebGL fingerprinting</td><td>−10</td></tr>
+        <tr><td>Audio fingerprinting</td><td>−10</td></tr>
+        <tr><td>Script suspeito externo</td><td>−5 (máx −15)</td></tr>
+        <tr><td>Redirecionamento</td><td>−8 (máx −16)</td></tr>
+        <tr><td>Cookie sincronização (params)</td><td>−3 (máx −9)</td></tr>
+        <tr><td>localStorage ≥5 itens</td><td>−1/5 itens (máx −5)</td></tr>
+      </table>
+      <div class="score-legend">
+        <span class="dot excellent"></span>80–100 Excelente &nbsp;
+        <span class="dot good"></span>60–79 Bom &nbsp;
+        <span class="dot moderate"></span>40–59 Moderado &nbsp;
+        <span class="dot poor"></span>20–39 Ruim &nbsp;
+        <span class="dot critical"></span>0–19 Crítico
+      </div>
+    </div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

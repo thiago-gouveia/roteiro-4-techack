@@ -1,0 +1,47 @@
+{
+  "manifest_version": 2,
+  "name": "Privacy Guardian",
+  "version": "1.0.0",
+  "description": "Detecta ameaças à privacidade, rastreamento e fingerprinting na navegação web",
+  "author": "Insper - Segurança de Sistemas",
+
+  "permissions": [
+    "webRequest",
+    "cookies",
+    "storage",
+    "tabs",
+    "activeTab",
+    "<all_urls>"
+  ],
+
+  "data_collection_permissions": {
+    "collects_user_data": false
+  },
+
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content_script.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg",
+    "default_title": "Privacy Guardian"
+  },
+
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+
+  "web_accessible_resources": ["injected.js"]
+}
