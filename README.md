@@ -2,8 +2,6 @@
 
 Extensão Firefox (WebExtension) para detecção de ameaças à privacidade e rastreamento na navegação web.
 
-Desenvolvida para o **Roteiro 3 — Segurança de Sistemas — Insper 2026**.
-
 ---
 
 ## Funcionalidades
